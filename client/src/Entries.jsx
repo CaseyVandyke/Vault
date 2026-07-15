@@ -105,31 +105,35 @@ export default function Entries({ onLock }) {
       <ul className="entries">
         {filtered.map((e) => (
           <li className="entry" key={e.id}>
-            <div className="entry-head">
+            <div className="entry-line">
               <span className="site">{e.site}</span>
-              <span className="entry-actions">
-                <button className="small" onClick={() => edit(e)}>edit</button>
-                <button className="small" onClick={() => remove(e)}>delete</button>
+              <span className="actions">
+                <button className="ghost" onClick={() => edit(e)}>edit</button>
+                <button className="ghost" onClick={() => remove(e)}>delete</button>
               </span>
             </div>
             {e.username && (
               <div className="entry-line">
                 <span className="muted">{e.username}</span>
-                <button className="small" onClick={() => copy(e.id, "user")}>
-                  {copied === `${e.id}-user` ? "copied ✓" : "copy"}
-                </button>
+                <span className="actions">
+                  <button className="ghost" onClick={() => copy(e.id, "user")}>
+                    {copied === `${e.id}-user` ? "copied ✓" : "copy"}
+                  </button>
+                </span>
               </div>
             )}
             <div className="entry-line">
               <span className={revealed[e.id] ? "pw" : "pw dots"}>
                 {revealed[e.id] || "••••••••••"}
               </span>
-              <button className="small" onClick={() => reveal(e.id)}>
-                {revealed[e.id] ? "hide" : "show"}
-              </button>
-              <button className="small" onClick={() => copy(e.id, "pass")}>
-                {copied === `${e.id}-pass` ? "copied ✓" : "copy"}
-              </button>
+              <span className="actions">
+                <button className="ghost" onClick={() => reveal(e.id)}>
+                  {revealed[e.id] ? "hide" : "show"}
+                </button>
+                <button className="ghost" onClick={() => copy(e.id, "pass")}>
+                  {copied === `${e.id}-pass` ? "copied ✓" : "copy"}
+                </button>
+              </span>
             </div>
             {e.notes && <div className="muted entry-notes">{e.notes}</div>}
           </li>

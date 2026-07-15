@@ -133,16 +133,23 @@ button.small { padding: 0.2rem 0.6rem; font-size: 0.75rem; }
 .star { color: var(--accent); }
 .muted { color: var(--muted); }
 
-/* Entry list */
+/* Entry list: content left, quiet text-link actions right */
 .entries { list-style: none; padding: 0; margin: 1.5rem 0 0; }
-.entry { border: var(--hairline); padding: 0.9rem 1.1rem; margin-top: 0.75rem; }
-.entry-head { display: flex; align-items: baseline; gap: 0.75rem; }
-.entry-head .site { font-weight: bold; text-transform: uppercase; overflow-wrap: anywhere; }
-.entry-actions { margin-left: auto; display: flex; gap: 0.4rem; flex-shrink: 0; }
-.entry-line { display: flex; align-items: center; gap: 0.6rem; margin-top: 0.4rem; }
-.entry-line .pw { overflow-wrap: anywhere; }
+.entry { border: var(--hairline); padding: 0.7rem 1.1rem 0.9rem; margin-top: 0.75rem; }
+.entry-line { display: flex; align-items: center; gap: 0.6rem; min-width: 0; }
+.entry-line .site { font-weight: bold; text-transform: uppercase; overflow-wrap: anywhere; }
+.entry-line .pw, .entry-line .muted { overflow-wrap: anywhere; min-width: 0; }
+.actions { margin-left: auto; display: flex; flex-shrink: 0; }
+button.ghost {
+  border: none;
+  background: transparent;
+  color: var(--accent2);
+  padding: 0.45rem 0.5rem; /* light look, but still a finger-sized tap target */
+  font-size: 0.8rem;
+}
+button.ghost:hover { color: var(--accent); background: transparent; }
 .pw.dots { color: var(--muted); letter-spacing: 2px; }
-.entry-notes { margin-top: 0.4rem; font-size: 0.85rem; white-space: pre-wrap; }
+.entry-notes { margin-top: 0.2rem; font-size: 0.85rem; white-space: pre-wrap; }
 
 /* Modal lightbox */
 .modal-backdrop {
