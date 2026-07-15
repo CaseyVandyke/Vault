@@ -88,7 +88,7 @@ export default function Entries({ onLock }) {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
-        <button className="blue shrink" onClick={() => setEditing({})}>
+        <button className="alt shrink" onClick={() => setEditing({})}>
           ✳ Add entry
         </button>
       </div>

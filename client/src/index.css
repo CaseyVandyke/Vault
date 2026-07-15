@@ -10,8 +10,8 @@
   --bg: #000000;
   --text: #ffffff;
   --muted: #9a9a9a;
-  --accent: #fb4b00;
-  --accent2: #1a6aff;
+  --accent: #00e05a;
+  --accent2: #b060ff;
   --line: rgba(255, 255, 255, 0.25);
   --hairline: 1px solid var(--text);
   --mono: "Departure Mono", "Menlo", monospace;
@@ -27,9 +27,9 @@ body.light {
   --muted: #6f6f6f;
   --line: rgba(0, 0, 0, 0.3);
   --hairline: 1px solid var(--text);
-  /* bright orange fails WCAG contrast on white; blue leads in light mode */
-  --accent: #1a6aff;
-  --accent2: #e04a00;
+  /* bright green fails WCAG contrast on white; darker green + violet lead */
+  --accent: #00753a;
+  --accent2: #7b2fd0;
 }
 
 * { box-sizing: border-box; }
@@ -118,9 +118,10 @@ button {
 }
 button:hover { color: var(--accent); border-color: var(--accent); }
 button.primary { background: var(--accent); border-color: var(--accent); color: #000; font-weight: bold; }
+body.light button.primary { color: #fff; } /* dark green needs white text for contrast */
 button.primary:hover { background: var(--text); border-color: var(--text); }
-button.blue { background: var(--accent2); border-color: var(--accent2); color: #fff; font-weight: bold; }
-button.blue:hover { background: var(--text); border-color: var(--text); color: #000; }
+button.alt { background: var(--accent2); border-color: var(--accent2); color: #fff; font-weight: bold; }
+button.alt:hover { background: var(--text); border-color: var(--text); color: #000; }
 button.small { padding: 0.2rem 0.6rem; font-size: 0.75rem; }
 
 .error { color: var(--accent); margin-top: 0.75rem; }
