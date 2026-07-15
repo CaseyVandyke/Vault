@@ -1,0 +1,169 @@
+/* Vault — black brutalist theme, sibling of Core (praagya.net style) */
+
+@font-face {
+  font-family: "Departure Mono";
+  src: url("/DepartureMono-Regular.woff2") format("woff2");
+  font-display: swap;
+}
+
+:root {
+  --bg: #000000;
+  --text: #ffffff;
+  --muted: #9a9a9a;
+  --accent: #fb4b00;
+  --accent2: #1a6aff;
+  --line: rgba(255, 255, 255, 0.25);
+  --hairline: 1px solid var(--text);
+  --mono: "Departure Mono", "Menlo", monospace;
+  --display: "Arial Black", "Helvetica Neue", sans-serif;
+}
+
+/* Light mode: same accents, inverted canvas.
+   --hairline must be redeclared here: it resolves var(--text) where
+   it's defined, so the :root copy is baked to white. */
+body.light {
+  --bg: #ffffff;
+  --text: #000000;
+  --muted: #6f6f6f;
+  --line: rgba(0, 0, 0, 0.3);
+  --hairline: 1px solid var(--text);
+  /* bright orange fails WCAG contrast on white; blue leads in light mode */
+  --accent: #1a6aff;
+  --accent2: #e04a00;
+}
+
+* { box-sizing: border-box; }
+
+/* Smooth light/dark switch: fade the colors that the theme changes */
+body, nav, .section, .modal, input, textarea, button,
+h1, h2, h3, p, a, span, label, div, li {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+h1, h2, h3 {
+  font-family: var(--display);
+  font-weight: 900;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+  margin: 0 0 0.5em;
+}
+h1 { font-size: clamp(3rem, 9vw, 6rem); }
+h2 { font-size: clamp(1.6rem, 4vw, 2.5rem); }
+h3 { font-size: 1.1rem; color: var(--text); }
+
+a { color: var(--text); text-decoration: none; cursor: pointer; }
+a:hover { color: var(--accent); }
+
+.container { max-width: 720px; margin: 20px auto 0; padding: 0 1rem 4rem; }
+
+/* Top nav */
+nav {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5rem;
+  padding: 0.8rem 1rem;
+  /* keep clear of the iPhone status bar / notch */
+  padding-top: calc(0.8rem + env(safe-area-inset-top));
+  border-bottom: var(--hairline);
+  text-transform: uppercase;
+  flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  z-index: 100;
+}
+nav .brand { color: var(--accent); font-family: var(--display); font-weight: 900; font-size: 1.3rem; }
+nav .spacer { flex: 1; }
+nav .user { color: var(--muted); }
+nav .mode-toggle { font-size: 1.7rem; line-height: 1; }
+
+/* Forms */
+label { display: block; color: var(--muted); text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.1em; margin: 1rem 0 0.25rem; }
+input, textarea {
+  font-family: var(--mono);
+  font-size: 1rem;
+  color: var(--text);
+  background: var(--bg);
+  border: var(--hairline);
+  border-radius: 0;
+  padding: 0.5rem 0.6rem;
+  width: 100%;
+}
+input:focus, textarea:focus { outline: none; border-color: var(--accent); }
+input::placeholder { color: var(--muted); }
+
+button {
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text);
+  background: transparent;
+  border: var(--hairline);
+  border-radius: 0;
+  padding: 0.55rem 1.2rem;
+  cursor: pointer;
+  white-space: nowrap; /* wide buttons move to the next line whole, never stack words */
+}
+button:hover { color: var(--accent); border-color: var(--accent); }
+button.primary { background: var(--accent); border-color: var(--accent); color: #000; font-weight: bold; }
+button.primary:hover { background: var(--text); border-color: var(--text); }
+button.blue { background: var(--accent2); border-color: var(--accent2); color: #fff; font-weight: bold; }
+button.blue:hover { background: var(--text); border-color: var(--text); color: #000; }
+button.small { padding: 0.2rem 0.6rem; font-size: 0.75rem; }
+
+.error { color: var(--accent); margin-top: 0.75rem; }
+
+.row { display: flex; gap: 0.75rem; align-items: end; flex-wrap: wrap; }
+.row > * { flex: 1; min-width: 90px; }
+.row > .shrink { flex: 0; min-width: auto; }
+
+.star { color: var(--accent); }
+.muted { color: var(--muted); }
+
+/* Entry list */
+.entries { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+.entry { border: var(--hairline); padding: 0.9rem 1.1rem; margin-top: 0.75rem; }
+.entry-head { display: flex; align-items: baseline; gap: 0.75rem; }
+.entry-head .site { font-weight: bold; text-transform: uppercase; overflow-wrap: anywhere; }
+.entry-actions { margin-left: auto; display: flex; gap: 0.4rem; flex-shrink: 0; }
+.entry-line { display: flex; align-items: center; gap: 0.6rem; margin-top: 0.4rem; }
+.entry-line .pw { overflow-wrap: anywhere; }
+.pw.dots { color: var(--muted); letter-spacing: 2px; }
+.entry-notes { margin-top: 0.4rem; font-size: 0.85rem; white-space: pre-wrap; }
+
+/* Modal lightbox */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  padding: 1rem;
+}
+.modal {
+  background: var(--bg);
+  border: var(--hairline);
+  padding: 1.5rem;
+  width: 100%;
+  max-width: 400px;
+}
+.modal h3 { margin-top: 0; }
+
+@media (max-width: 640px) {
+  .row > * { min-width: 34%; }
+  .row > .shrink { min-width: auto; }
+}

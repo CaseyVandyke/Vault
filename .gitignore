@@ -1,0 +1,7 @@
+node_modules/
+client/dist/
+vault.db
+vault.db-shm
+vault.db-wal
+.session-secret
+.DS_Store
